@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>爱康移动端销售跟台出海项目 Demo - 领导查看版</title>
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #121417;
+  --muted: #68717d;
+  --line: #d8dee6;
+  --paper: #f6f8fb;
+  --surface: #ffffff;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --risk: #b42318;
+  --risk-bg: #fff1ef;
+  --done: #137333;
+  --done-bg: #edf7ee;
+  --pending: #956300;
+  --pending-bg: #fff7df;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.08), transparent 38%),
+    linear-gradient(315deg, rgba(34, 78, 121, 0.08), transparent 34%),
+    var(--paper);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+#app {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: min(880px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgba(18, 20, 23, 0.12);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 70px rgba(26, 39, 58, 0.18);
+}
+
+.topbar,
+.actions,
+.action-panel,
+.consumption-item,
+.check-item,
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar {
+  min-height: 56px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar div {
+  display: grid;
+  gap: 3px;
+}
+
+.topbar strong {
+  font-size: 15px;
+}
+
+.topbar > span {
+  display: grid;
+  min-width: 46px;
+  min-height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.brand,
+.panel-kicker,
+.page-title p {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  display: grid;
+  gap: 6px;
+}
+
+.page-title p,
+.page-title h1,
+.page-title span {
+  margin: 0;
+}
+
+.page-title h1 {
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.page-title span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 14px;
+}
+
+.hero-grid,
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric,
+.panel,
+.schedule-card,
+.ai-panel,
+.issue-panel,
+.quote-band {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.metric {
+  min-height: 116px;
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+  padding: 15px;
+}
+
+.metric span,
+.metric small,
+.info-row span,
+.check-item span,
+.consumption-item span,
+.consumption-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric strong {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.panel,
+.schedule-card,
+.ai-panel,
+.issue-panel {
+  display: grid;
+  gap: 13px;
+  padding: 16px;
+}
+
+.panel h2,
+.schedule-card h2,
+.ai-panel h2,
+.issue-panel h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.panel p,
+.schedule-card p,
+.ai-panel p,
+.issue-panel p {
+  margin: 0;
+}
+
+.info-row {
+  align-items: start;
+  padding-top: 10px;
+  border-top: 1px solid rgba(216, 222, 230, 0.72);
+}
+
+.info-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.info-row strong {
+  max-width: 58%;
+  text-align: right;
+  font-size: 13px;
+}
+
+.mini-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mini-timeline span {
+  min-height: 58px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #304152;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.quote-band {
+  padding: 18px;
+  background: #102322;
+  color: #f3fffb;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.schedule-card {
+  min-height: 360px;
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(15, 118, 110, 0.1), transparent 45%),
+    #ffffff;
+}
+
+.time {
+  width: max-content;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #e5f5f2;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.checklist,
+.consumption-list,
+.task-feed {
+  display: grid;
+  gap: 10px;
+}
+
+.check-item,
+.consumption-item,
+.task-card {
+  min-height: 72px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.check-item div,
+.consumption-item div,
+.task-card div {
+  display: grid;
+  gap: 4px;
+}
+
+.task-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.task-card b {
+  min-width: 50px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #edf1f5;
+  color: #304152;
+  text-align: center;
+  font-size: 12px;
+}
+
+.task-card.is-risk-card {
+  border-color: rgba(180, 35, 24, 0.25);
+  background: var(--risk-bg);
+}
+
+.task-card.is-risk-card b {
+  background: var(--risk);
+  color: white;
+}
+
+.check-item em {
+  min-width: 66px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.is-done em,
+.status.is-done {
+  background: var(--done-bg);
+  color: var(--done);
+}
+
+.is-risk em,
+.status.is-risk {
+  background: var(--risk-bg);
+  color: var(--risk);
+}
+
+.is-pending em,
+.status.is-pending {
+  background: var(--pending-bg);
+  color: var(--pending);
+}
+
+.ai-panel {
+  background: #ecf7f5;
+  border-color: rgba(15, 118, 110, 0.2);
+}
+
+.ai-panel span {
+  color: #245b56;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.consumption-item b {
+  font-size: 24px;
+  text-align: right;
+}
+
+.issue-panel {
+  border-color: rgba(180, 35, 24, 0.25);
+  background: #fff8f7;
+}
+
+.status {
+  width: max-content;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.guardrails {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.guardrails span {
+  color: #5a6673;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.actions {
+  margin-top: 0;
+}
+
+.actions button {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.actions .secondary {
+  flex: 0 0 128px;
+  background: #edf1f5;
+  color: #26323d;
+}
+
+.actions .primary {
+  flex: 1;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #f6f8fb;
+}
+
+.bottom-nav button {
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border-radius: 14px;
+  background: transparent;
+  color: #596673;
+  cursor: pointer;
+}
+
+.bottom-nav button.active {
+  background: var(--accent);
+  color: white;
+}
+
+.bottom-nav strong {
+  font-size: 13px;
+}
+
+.bottom-nav span {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.82;
+}
+
+@media (max-width: 520px) {
+  #app {
+    padding: 0;
+  }
+
+  .shell {
+    width: 100%;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <main id="app" aria-live="polite"></main>
+    <script type="module">
+const workflowPath = [
+  "DashboardHome",
+  "HospitalDetail",
+  "OpportunityDetail",
+  "SurgerySchedule",
+  "PreOpChecklist",
+  "FieldSupportLog",
+  "ConsumptionUDI",
+  "ManagerAnalytics"
+];
+
+const navItems = [
+  { id: "DashboardHome", label: "首页", helper: "Today" },
+  { id: "SurgerySchedule", label: "任务", helper: "Cases" },
+  { id: "HospitalDetail", label: "客户", helper: "Accounts" },
+  { id: "ConsumptionUDI", label: "跟台", helper: "Field" },
+  { id: "ManagerAnalytics", label: "看板", helper: "Ops" }
+];
+
+const actionCards = [
+  {
+    label: "处理术前风险",
+    target: "PreOpChecklist",
+    meta: "Loan Kit 未确认",
+    severity: "risk"
+  },
+  {
+    label: "打开今日手术",
+    target: "SurgerySchedule",
+    meta: "2026-07-07 09:30",
+    severity: "normal"
+  },
+  {
+    label: "确认消耗/UDI",
+    target: "ConsumptionUDI",
+    meta: "2 个产品待回写",
+    severity: "normal"
+  },
+  {
+    label: "查看商机推进",
+    target: "OpportunityDetail",
+    meta: "USD 180k · 65%",
+    severity: "normal"
+  }
+];
+
+const pages = [
+  {
+    id: "DashboardHome",
+    title: "移动首页",
+    eyebrow: "Today",
+    subtitle: "区域经理视角",
+    primaryObject: "daily command center",
+    tone: "focus",
+    actions: [
+      { label: "重点医院", target: "HospitalDetail", style: "secondary" },
+      { label: "术前风险", target: "PreOpChecklist", style: "primary" }
+    ]
+  },
+  {
+    id: "HospitalDetail",
+    title: "医院/客户档案",
+    eyebrow: "Account",
+    subtitle: "医院准入与经销商归属",
+    primaryObject: "hospital account",
+    tone: "account",
+    actions: [
+      { label: "商机", target: "OpportunityDetail", style: "primary" },
+      { label: "手术", target: "SurgerySchedule", style: "secondary" }
+    ]
+  },
+  {
+    id: "OpportunityDetail",
+    title: "商机详情",
+    eyebrow: "Opportunity",
+    subtitle: "产品线、预计金额、预计手术",
+    primaryObject: "sales opportunity",
+    tone: "sales",
+    actions: [
+      { label: "排程", target: "SurgerySchedule", style: "primary" },
+      { label: "客户", target: "HospitalDetail", style: "secondary" }
+    ]
+  },
+  {
+    id: "SurgerySchedule",
+    title: "手术排程",
+    eyebrow: "Schedule",
+    subtitle: "跟台资源和器械包准备",
+    primaryObject: "surgery schedule",
+    tone: "schedule",
+    actions: [
+      { label: "Checklist", target: "PreOpChecklist", style: "primary" },
+      { label: "客户", target: "HospitalDetail", style: "secondary" }
+    ]
+  },
+  {
+    id: "PreOpChecklist",
+    title: "术前 Checklist",
+    eyebrow: "Pre-op",
+    subtitle: "产品、规格、Loan Kit、UDI",
+    primaryObject: "pre-op checklist",
+    tone: "risk",
+    actions: [
+      { label: "现场记录", target: "FieldSupportLog", style: "primary" },
+      { label: "排程", target: "SurgerySchedule", style: "secondary" }
+    ]
+  },
+  {
+    id: "FieldSupportLog",
+    title: "现场跟台记录",
+    eyebrow: "Field",
+    subtitle: "签到、记录、摘要、人工确认",
+    primaryObject: "field support log",
+    tone: "field",
+    actions: [
+      { label: "消耗/UDI", target: "ConsumptionUDI", style: "primary" },
+      { label: "Checklist", target: "PreOpChecklist", style: "secondary" }
+    ]
+  },
+  {
+    id: "ConsumptionUDI",
+    title: "产品消耗/UDI",
+    eyebrow: "Trace",
+    subtitle: "消耗确认、追溯、异常闭环",
+    primaryObject: "UDI traceability",
+    tone: "trace",
+    containsIssueClosure: true,
+    actions: [
+      { label: "看板", target: "ManagerAnalytics", style: "primary" },
+      { label: "现场记录", target: "FieldSupportLog", style: "secondary" }
+    ]
+  },
+  {
+    id: "ManagerAnalytics",
+    title: "管理看板",
+    eyebrow: "Analytics",
+    subtitle: "区域复盘和出海经营管理",
+    primaryObject: "manager dashboard",
+    tone: "analytics",
+    actions: [
+      { label: "异常", target: "ConsumptionUDI", style: "primary" },
+      { label: "术前风险", target: "PreOpChecklist", style: "secondary" }
+    ]
+  }
+];
+
+const demoData = {
+  todaySummary: {
+    surgeries: 12,
+    preOpRisks: 2,
+    inventoryRisks: 1,
+    openIssues: 5,
+    followCoverageRate: "91%"
+  },
+  hospital: {
+    name: "曼谷 A 医院",
+    country: "Thailand",
+    department: "Orthopedics",
+    accessStatus: "Approved",
+    distributor: "SEA Partner 01"
+  },
+  opportunity: {
+    name: "Spine Product Line Expansion",
+    value: "USD 180k",
+    stage: "Clinical trial support",
+    probability: "65%",
+    nextStep: "Complete pre-op readiness and confirm first three cases"
+  },
+  surgeryCase: {
+    caseNo: "CASE-2026-0706-001",
+    patientRef: "ANON-ORTHO-0706",
+    procedure: "Spine Implant Procedure",
+    doctor: "Dr. S***",
+    engineer: "Li Wei",
+    status: "Pre-op Risk",
+    scheduledAt: "2026-07-07 09:30"
+  },
+  checklist: [
+    { item: "Product specification confirmed", status: "done", owner: "Sales" },
+    { item: "Loan Kit confirmed", status: "risk", owner: "Field Support" },
+    { item: "UDI scan ready", status: "done", owner: "Distributor" },
+    { item: "Distributor delivery confirmed", status: "pending", owner: "SEA Partner 01" }
+  ],
+  supportLog: {
+    checkIn: "08:52",
+    location: "Operating support area",
+    summary: "Case preparation complete except Loan Kit final confirmation.",
+    aiDraft: "Risk remains around instrument match. Confirm kit status before case start.",
+    humanGate: "Pending field engineer confirmation"
+  },
+  consumption: [
+    { product: "Implant A", udi: "UDI-TH-0001", lot: "LOT-260701", qty: 1, implanted: true },
+    { product: "Screw B", udi: "UDI-TH-0002", lot: "LOT-260702", qty: 4, implanted: true }
+  ],
+  issue: {
+    type: "Instrument mismatch",
+    level: "Medium",
+    owner: "Field Support",
+    due: "2026-07-08",
+    evidence: "photo + remark",
+    status: "Open"
+  },
+  analytics: [
+    { label: "手术量", value: "12", delta: "+3 vs last week" },
+    { label: "跟台覆盖率", value: "91%", delta: "2 cases need review" },
+    { label: "异常闭环率", value: "76%", delta: "5 open issues" },
+    { label: "库存风险", value: "1", delta: "Loan Kit pending" }
+  ]
+};
+
+const riskRules = [
+  "不采集真实患者姓名、身份证、影像、手术视频",
+  "不提供诊断、治疗、术式选择或临床决策建议",
+  "AI 只做摘要、提醒、下一步建议，关键回写需要人工确认"
+];
+
+
+function getPageById(id) {
+  const page = pages.find((item) => item.id === id);
+  if (!page) {
+    throw new Error(`Unknown page: ${id}`);
+  }
+  return page;
+}
+
+function getNextPage(id) {
+  const index = workflowPath.indexOf(id);
+  if (index === -1) {
+    throw new Error(`Unknown workflow page: ${id}`);
+  }
+  return workflowPath[(index + 1) % workflowPath.length];
+}
+
+function getPreviousPage(id) {
+  const index = workflowPath.indexOf(id);
+  if (index === -1) {
+    throw new Error(`Unknown workflow page: ${id}`);
+  }
+  return workflowPath[(index - 1 + workflowPath.length) % workflowPath.length];
+}
+
+function getProgress(id) {
+  const index = workflowPath.indexOf(id);
+  if (index === -1) {
+    return 0;
+  }
+  return Math.round(((index + 1) / workflowPath.length) * 100);
+}
+
+
+let currentPageId = workflowPath[0];
+
+const app = document.querySelector("#app");
+
+function statusClass(status) {
+  return {
+    done: "is-done",
+    risk: "is-risk",
+    pending: "is-pending",
+    Open: "is-risk"
+  }[status] || "is-pending";
+}
+
+function metric(label, value, note = "") {
+  return `
+    <article class="metric">
+      <span>${label}</span>
+      <strong>${value}</strong>
+      ${note ? `<small>${note}</small>` : ""}
+    </article>
+  `;
+}
+
+function row(label, value) {
+  return `
+    <div class="info-row">
+      <span>${label}</span>
+      <strong>${value}</strong>
+    </div>
+  `;
+}
+
+function renderDashboardHome() {
+  const summary = demoData.todaySummary;
+  return `
+    <section class="hero-grid">
+      ${metric("今日手术", summary.surgeries, "2 台需术前确认")}
+      ${metric("术前风险", summary.preOpRisks, "Loan Kit / logistics")}
+      ${metric("库存风险", summary.inventoryRisks, "1 个套包待确认")}
+      ${metric("跟台覆盖率", summary.followCoverageRate, "区域本周")}
+    </section>
+    <section class="panel action-panel">
+      <div>
+        <p class="panel-kicker">Priority case</p>
+        <h2>${demoData.hospital.name}</h2>
+        <p>${demoData.surgeryCase.scheduledAt} · ${demoData.surgeryCase.procedure}</p>
+      </div>
+      <span class="status is-risk">${demoData.surgeryCase.status}</span>
+    </section>
+    <section class="task-feed" aria-label="今日任务">
+      ${actionCards
+        .map(
+          (item) => `
+            <button class="task-card ${item.severity === "risk" ? "is-risk-card" : ""}" data-page="${item.target}">
+              <div>
+                <strong>${item.label}</strong>
+                <span>${item.meta}</span>
+              </div>
+              <b>打开</b>
+            </button>
+          `
+        )
+        .join("")}
+    </section>
+  `;
+}
+
+function renderHospitalDetail() {
+  const hospital = demoData.hospital;
+  return `
+    <section class="panel">
+      ${row("医院", hospital.name)}
+      ${row("国家", hospital.country)}
+      ${row("科室", hospital.department)}
+      ${row("准入状态", hospital.accessStatus)}
+      ${row("经销商", hospital.distributor)}
+    </section>
+    <section class="mini-timeline">
+      <span>Account</span>
+      <span>Access</span>
+      <span>Distributor</span>
+      <span>Case</span>
+    </section>
+  `;
+}
+
+function renderOpportunityDetail() {
+  const opportunity = demoData.opportunity;
+  return `
+    <section class="panel">
+      <h2>${opportunity.name}</h2>
+      ${row("预计金额", opportunity.value)}
+      ${row("阶段", opportunity.stage)}
+      ${row("概率", opportunity.probability)}
+      ${row("推进动作", opportunity.nextStep)}
+    </section>
+    <section class="quote-band">
+      首期验证销售机会和手术跟台能否形成同一条可追溯业务线。
+    </section>
+  `;
+}
+
+function renderSurgerySchedule() {
+  const item = demoData.surgeryCase;
+  return `
+    <section class="schedule-card">
+      <span class="time">${item.scheduledAt}</span>
+      <h2>${item.procedure}</h2>
+      ${row("病例标识", item.patientRef)}
+      ${row("医生", item.doctor)}
+      ${row("跟台工程师", item.engineer)}
+      ${row("状态", item.status)}
+    </section>
+  `;
+}
+
+function renderPreOpChecklist() {
+  return `
+    <section class="checklist">
+      ${demoData.checklist
+        .map(
+          (item) => `
+            <article class="check-item ${statusClass(item.status)}">
+              <div>
+                <strong>${item.item}</strong>
+                <span>${item.owner}</span>
+              </div>
+              <em>${item.status}</em>
+            </article>
+          `
+        )
+        .join("")}
+    </section>
+  `;
+}
+
+function renderFieldSupportLog() {
+  const log = demoData.supportLog;
+  return `
+    <section class="panel">
+      ${row("到场签到", log.checkIn)}
+      ${row("位置", log.location)}
+      ${row("现场摘要", log.summary)}
+    </section>
+    <section class="ai-panel">
+      <p class="panel-kicker">AI draft · human gate</p>
+      <h2>${log.aiDraft}</h2>
+      <span>${log.humanGate}</span>
+    </section>
+  `;
+}
+
+function renderConsumptionUDI() {
+  return `
+    <section class="consumption-list">
+      ${demoData.consumption
+        .map(
+          (item) => `
+            <article class="consumption-item">
+              <div>
+                <strong>${item.product}</strong>
+                <span>${item.udi}</span>
+              </div>
+              <div>
+                <b>${item.qty}</b>
+                <small>${item.lot}</small>
+              </div>
+            </article>
+          `
+        )
+        .join("")}
+    </section>
+    <section class="issue-panel">
+      <p class="panel-kicker">Issue closure</p>
+      <h2>${demoData.issue.type}</h2>
+      ${row("等级", demoData.issue.level)}
+      ${row("Owner", demoData.issue.owner)}
+      ${row("Due", demoData.issue.due)}
+      ${row("Evidence", demoData.issue.evidence)}
+      <span class="status is-risk">${demoData.issue.status}</span>
+    </section>
+  `;
+}
+
+function renderManagerAnalytics() {
+  return `
+    <section class="analytics-grid">
+      ${demoData.analytics.map((item) => metric(item.label, item.value, item.delta)).join("")}
+    </section>
+    <section class="panel">
+      <p class="panel-kicker">Next management action</p>
+      <h2>锁定 Loan Kit 风险 owner，完成 2026-07-08 前闭环验收。</h2>
+    </section>
+  `;
+}
+
+const renderers = {
+  DashboardHome: renderDashboardHome,
+  HospitalDetail: renderHospitalDetail,
+  OpportunityDetail: renderOpportunityDetail,
+  SurgerySchedule: renderSurgerySchedule,
+  PreOpChecklist: renderPreOpChecklist,
+  FieldSupportLog: renderFieldSupportLog,
+  ConsumptionUDI: renderConsumptionUDI,
+  ManagerAnalytics: renderManagerAnalytics
+};
+
+function renderNav() {
+  return `
+    <nav class="bottom-nav" aria-label="主导航">
+      ${navItems
+        .map(
+          (item) => `
+            <button class="${item.id === currentPageId ? "active" : ""}" data-page="${item.id}">
+              <strong>${item.label}</strong>
+              <span>${item.helper}</span>
+            </button>
+          `
+        )
+        .join("")}
+    </nav>
+  `;
+}
+
+function renderContextActions(page) {
+  return `
+    <footer class="actions">
+      ${page.actions
+        .map(
+          (action) => `
+            <button class="${action.style}" data-page="${action.target}">
+              ${action.label}
+            </button>
+          `
+        )
+        .join("")}
+    </footer>
+  `;
+}
+
+function render() {
+  const page = getPageById(currentPageId);
+
+  app.innerHTML = `
+    <div class="shell tone-${page.tone}">
+      <header class="topbar">
+        <div>
+          <span class="brand">Aikang Mobile Ops</span>
+          <strong>销售跟台出海 Demo</strong>
+        </div>
+        <span>SEA</span>
+      </header>
+
+      <section class="page-title">
+        <p>${page.eyebrow}</p>
+        <h1>${page.title}</h1>
+        <span>${page.subtitle}</span>
+      </section>
+
+      <section class="content">
+        ${renderers[currentPageId]()}
+      </section>
+
+      <section class="guardrails">
+        ${riskRules.map((rule) => `<span>${rule}</span>`).join("")}
+      </section>
+
+      ${renderContextActions(page)}
+      ${renderNav()}
+    </div>
+  `;
+}
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-page]");
+  if (!button) return;
+  currentPageId = button.dataset.page;
+  render();
+});
+
+render();
+
+    </script>
+  </body>
+</html>
